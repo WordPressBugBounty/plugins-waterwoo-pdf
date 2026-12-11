@@ -114,7 +114,7 @@ class WWPDF_Logging {
 		check_ajax_referer( 'wwpdf-logging-nonce', 'nonce' );
 
 		if ( ! current_user_can( 'edit_posts' ) ) {
-			wp_send_json_error( [ 'message' => __( 'Not permitted.', 'waterwoo-pdf' ) ], 403 );
+			wp_send_json_error( [ 'message' => esc_html__( 'Not permitted.', 'waterwoo-pdf' ) ], 403 );
 		}
 
 		$task = isset( $_POST['task'] ) ? sanitize_key( wp_unslash( $_POST['task'] ) ) : '';
@@ -124,9 +124,9 @@ class WWPDF_Logging {
 			case 'clear':
 				$cleared = $wwpdf_logs->clear_log_file();
 				if ( $cleared ) {
-					wp_send_json_success( [ 'message' => __( 'Log cleared.', 'waterwoo-pdf' ), 'contents' => '', ] );
+					wp_send_json_success( [ 'message' => esc_html__( 'Log cleared.', 'waterwoo-pdf' ), 'contents' => '', ] );
 				} else {
-					wp_send_json_error( [ 'message' => __( 'Log not cleared.', 'waterwoo-pdf' ) ] );
+					wp_send_json_error( [ 'message' => esc_html__( 'Log not cleared.', 'waterwoo-pdf' ) ] );
 				}
 
 			case 'download':
@@ -135,7 +135,7 @@ class WWPDF_Logging {
 				] );
 
 			default:
-				wp_send_json_error( [ 'message' => __( 'Unknown task.', 'waterwoo-pdf' ) ], 400 );
+				wp_send_json_error( [ 'message' => esc_html__( 'Unknown task.', 'waterwoo-pdf' ) ], 400 );
 		}
 
 	}

@@ -239,7 +239,7 @@ final class WWPDF_Free_File_Handler {
 			if ( apply_filters( 'wwpdf_serve_unwatermarked_file', false, $orig_path ) ) {
 				return $orig_path;
 			} else {
-				wp_die( apply_filters( 'wwpdf_filter_exception_message', __( 'Sorry, we were unable to prepare this file for download! Please notify site administrator. An error has been logged on their end.', 'waterwoo-pdf' ), $error_message, $file_path ), '', [ 'back_link' => true ] );
+				wp_die( apply_filters( 'wwpdf_filter_exception_message', esc_html__( 'Sorry, we were unable to prepare this file for download! Please notify site administrator. An error has been logged on their end.', 'waterwoo-pdf' ), $error_message, $file_path ), '', [ 'back_link' => true ] );
 			}
 
 		}
@@ -497,7 +497,7 @@ final class WWPDF_Free_File_Handler {
 
 		if ( ! wp_mkdir_p( $this->temp_folder ) || ! is_writable( $this->temp_folder ) ) {
 			wwpdf_debug_log( "The PDF destination folder, $this->temp_folder is not writable." );
-			throw new Exception( __( "The PDF destination folder, $this->temp_folder is not writable.", 'waterwoo-pdf' ) );
+			throw new Exception( esc_html__( "The PDF destination folder, $this->temp_folder is not writable.", 'waterwoo-pdf' ) );
 		}
 
 		$_file_path = $parsed_file_path['file_path'];

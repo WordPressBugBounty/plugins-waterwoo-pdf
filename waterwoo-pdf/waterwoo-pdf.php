@@ -3,7 +3,7 @@
  * Plugin Name: PDF Ink Lite
  * Plugin URI: https://wordpress.org/plugins/waterwoo-pdf/
  * Description: Custom watermark your PDF files upon WooCommerce, Download Monitor, and Easy Digital Download customer download. Since 2014. FKA "WaterWoo"
- * Version: 4.1.7
+ * Version: 4.1.8
  * Author: Canyon Webworks
  * Author URI: https://pdfink.com/
  * Donate link: https://paypal.me/canyonwebworks
@@ -49,7 +49,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'WWPDF_FREE_VERSION' ) ) {
-	define( 'WWPDF_FREE_VERSION', '4.1.7' );
+	define( 'WWPDF_FREE_VERSION', '4.1.8' );
 }
 
 if ( ! defined( 'WWPDF_FREE_MIN_PHP' ) ) {
@@ -149,14 +149,14 @@ class WaterWooPDF {
 	}
 
 	/**
-	 * Cloning is forbidden.
+	 * Cloning is forbidden
 	 */
 	public function __clone() {
 		_doing_it_wrong( __FUNCTION__, __( 'Cloning is forbidden.', 'waterwoo-pdf' ), WWPDF_FREE_VERSION );
 	}
 
 	/**
-	 * Unserializing instances of this class is forbidden.
+	 * Unserializing instances of this class is forbidden
 	 */
 	public function __wakeup() {
 		_doing_it_wrong( __FUNCTION__, __( 'Unserializing instances of this class is forbidden.', 'waterwoo-pdf' ), WWPDF_FREE_VERSION );

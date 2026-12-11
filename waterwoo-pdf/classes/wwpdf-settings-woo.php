@@ -12,7 +12,7 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 	public function __construct() {
 
 		$this->id = 'pdf-ink-lite';
-		$this->label = __( 'PDF Ink Lite', 'waterwoo-pdf' );
+		$this->label = esc_html__( 'PDF Ink Lite', 'waterwoo-pdf' );
 
 		parent::__construct();
 
@@ -46,10 +46,10 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 	public function get_sections(): array {
 
 		return [
-			''              => __( 'PDF Options', 'waterwoo-pdf' ),
-			'housekeeping'  => __( 'Housekeeping', 'waterwoo-pdf' ),
-			'log_settings'  => __( 'Logging', 'waterwoo-pdf' ),
-			'more_info'     => __( 'More Info', 'waterwoo-pdf' ),
+			''              => esc_html__( 'PDF Options', 'waterwoo-pdf' ),
+			'housekeeping'  => esc_html__( 'Housekeeping', 'waterwoo-pdf' ),
+			'log_settings'  => esc_html__( 'Logging', 'waterwoo-pdf' ),
+			'more_info'     => esc_html__( 'More Info', 'waterwoo-pdf' ),
 		];
 
 	}
@@ -69,22 +69,23 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 				[
 					'type' => 'title',
 					'id'   => 'housekeeping',
-					'name' => __( 'Housekeeping', 'waterwoo-pdf' ),
-					'desc' => __( 'New with PDF Ink Lite v4: marked PDF files are stored in the wp-content/uploads/pdf-ink/ folder for easier management.', 'waterwoo-pdf' ),
+					'name' => esc_html__( 'Housekeeping', 'waterwoo-pdf' ),
+					'desc' => esc_html__( 'New with PDF Ink Lite v4: marked PDF files are stored in the wp-content/uploads/pdf-ink/ folder for easier management.', 'waterwoo-pdf' ),
 				],
 				[
-					'title'   => __( 'Leave No Trace?', 'waterwoo-pdf' ),
+					'title'   => esc_html__( 'Leave No Trace?', 'waterwoo-pdf' ),
 					'id'      => 'wwpdf_delete_checkbox',
 					'type'    => 'checkbox',
-					'desc'    => __( 'If this box is checked and you uninstall PDF Ink Lite, all your settings will be deleted from your WordPress database.', 'waterwoo-pdf' )
-								 . '<br>' . sprintf( __( 'Marked PDF files will accumulate in your PDF folder whether using Force downloads or not. To keep your server tidy, manually delete ad lib or <a href="%s" target="_blank" rel="noopener">upgrade this plugin</a> for better file handling and automatic cleaning.', 'waterwoo-pdf' ), 'https://pdfink.com/' ),
+					'desc'    => esc_html__( 'If this box is checked and you uninstall PDF Ink Lite, all your settings will be deleted from your WordPress database.', 'waterwoo-pdf' )
+								 . '<br>' . /* translators: 1: Link to PDF Ink website, 2: Close link tag */
+                                sprintf( esc_html__( 'Marked PDF files will accumulate in your PDF folder whether using Force downloads or not. To keep your server tidy, manually delete ad lib or %1$supgrade to PDF Ink Pro%2$s for better file handling and automatic cleaning.', 'waterwoo-pdf' ), '<a href="https://pdfink.com/" target="_blank" rel="noopener">', '</a>' ),
 					'default' => 'no',
 				],
 				[
 					'id'     => 'pdfink_attribution',
 					'type'     => 'checkbox',
-					'title'    => __( 'Give Us Attribution', 'waterwoo-pdf' ),
-					'desc'     => __( 'We\'d love it if you check this box and allow us to add a tiny, invisible link to the second page of your marked PDF files, giving PDF Ink Lite credit.', 'waterwoo-pdf' ),
+					'title'    => esc_html__( 'Give Us Attribution', 'waterwoo-pdf' ),
+					'desc'     => esc_html__( 'We\'d love it if you check this box and allow us to add a tiny, invisible link to the second page of your marked PDF files, giving PDF Ink Lite credit.', 'waterwoo-pdf' ),
 					'default'      => 'no',
 				],
 				[
@@ -97,13 +98,13 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 			$settings = [
 				[
 					'type' => 'title',
-					'name' => __( 'PDF Ink Lite Logs', 'waterwoo-pdf' ),
+					'name' => esc_html__( 'PDF Ink Lite Logs', 'waterwoo-pdf' ),
 				],
 				[
 					'id'      => 'wwpdf_debug_mode',
 					'type'    => 'checkbox',
-					'title'   => __( 'Enable Logs?', 'waterwoo-pdf' ),
-					'desc'    => __( 'Check to enable event/error logging. This can help with debugging.', 'waterwoo-pdf' ),
+					'title'   => esc_html__( 'Enable Logs?', 'waterwoo-pdf' ),
+					'desc'    => esc_html__( 'Check to enable event/error logging. This can help with debugging.', 'waterwoo-pdf' ),
 					'default' => 'no',
 				],
 				[ 'type' => 'sectionend' ],
@@ -121,21 +122,21 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 				[
 					'id'    => 'wwpdf_options',
 					'type'  => 'title',
-					'title' => __( 'PDF Ink Lite Settings', 'waterwoo-pdf' ),
+					'title' => esc_html__( 'PDF Ink Lite Settings', 'waterwoo-pdf' ),
 				],
 
 				[
-					'title'   => __( 'Enable Watermarking', 'waterwoo-pdf' ),
+					'title'   => esc_html__( 'Enable Watermarking', 'waterwoo-pdf' ),
 					'id'      => 'wwpdf_global',
 					'type'    => 'checkbox',
-					'desc'    => __( 'Check to watermark PDFs sold via WooCommerce using the settings below.', 'waterwoo-pdf' ),
+					'desc'    => esc_html__( 'Check to watermark PDFs sold via WooCommerce using the settings below.', 'waterwoo-pdf' ),
 					'default' => 'no',
 				],
 				[
-					'title'   => __( 'File(s) to watermark', 'waterwoo-pdf' ),
+					'title'   => esc_html__( 'File(s) to watermark', 'waterwoo-pdf' ),
 					'id'      => 'wwpdf_files',
 					'type'    => 'textarea',
-					'desc'    => __( 'List file name(s) of PDF(s), one per line, e.g.,', 'waterwoo-pdf' ) . ' <code>upload.pdf</code> ' . __( 'or', 'waterwoo-pdf' ) . ' <code>my_pdf.pdf</code>. ' . __( ' Case-sensitive.', 'waterwoo-pdf' ),
+					'desc'    => esc_html__( 'List file name(s) of PDF(s), one per line, e.g.,', 'waterwoo-pdf' ) . ' <code>upload.pdf</code> ' . esc_html__( 'or', 'waterwoo-pdf' ) . ' <code>my_pdf.pdf</code>. ' . __( ' Case-sensitive.', 'waterwoo-pdf' ),
 					'default' => '',
 					'css'     => 'min-height: 82px;',
 					'desc_at_end'=> true,
@@ -143,19 +144,19 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 				[
 					'id'      => 'wwpdf_files_v4',
 					'type'    => 'checkbox',
-					'title'   => __( 'Enable New Logic?', 'waterwoo-pdf' ),
-					'desc'    => __( 'If this box is checked, it changes how the `File(s) to Watermark` field above works.', 'waterwoo-pdf' )
-								. '<br>' . __( 'If checked, and "Enable Watermarking" is also checked, any files listed in the box will not be watermarked.', 'waterwoo-pdf' )
-								. '<br>' . __( 'If checked, and "Enable Watermarking" is not checked, any files listed in the box will be watermarked.', 'waterwoo-pdf' )
-								 /* translators: Link to PDF Ink website. */
-								. '<br><br>' . sprintf( __( '<a href="%s" target="_blank" rel="noopener">Upgrade</a> for easier file control.', 'waterwoo-pdf' ), 'https://pdfink.com/?source=free_plugin&utm_campaign=woo' ),
+					'title'   => esc_html__( 'Enable New Logic?', 'waterwoo-pdf' ),
+					'desc'    => esc_html__( 'If this box is checked, it changes how the `File(s) to Watermark` field above works.', 'waterwoo-pdf' )
+								. '<br>' . esc_html__( 'If checked, and "Enable Watermarking" is also checked, any files listed in the box will not be watermarked.', 'waterwoo-pdf' )
+								. '<br>' . esc_html__( 'If checked, and "Enable Watermarking" is not checked, any files listed in the box will be watermarked.', 'waterwoo-pdf' )
+								 /* translators: 1: Opening link tag. 2: Closing link tag */
+								. '<br><br>' . sprintf( esc_html__( '%1$sUpgrade PDF Ink%2$s for easier file control.', 'waterwoo-pdf' ), '<a href="https://pdfink.com/?source=free_plugin&utm_campaign=woo" target="_blank" rel="noopener">', '</a>' ),
 					'default' => 'no',
 				],
 				[
 					'id'        => 'wwpdf_library',
 					'type'      => 'select',
-					'title'     => __( 'Choose a PDF manipulation library', 'waterwoo-pdf' ),
-					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . __( 'Library choice affects which settings may be available, and which PDFs can be successfully manipulated. PDF Ink Lite only includes TCPDI/TCPDF.', 'waterwoo-pdf' ),
+					'title'     => esc_html__( 'Choose a PDF manipulation library', 'waterwoo-pdf' ),
+					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . esc_html__( 'Library choice affects which settings may be available, and which PDFs can be successfully manipulated. PDF Ink Lite only includes TCPDI/TCPDF.', 'waterwoo-pdf' ),
 					'class'     => 'disabled',
 					'row_class' => 'muted',
 					'default'   => 'cynpdi-tcpdf',
@@ -177,8 +178,8 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 				[
 					'id'        => 'wwpdf_rtl',
 					'type'      => 'checkbox',
-					'title'     => __( 'Right to Left Watermarking', 'waterwoo-pdf' ),
-					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . __( 'Check to switch from default left-to-right (LTR) to right-to-left (RTL), for Arabic, Hebrew, etc.', 'waterwoo-pdf' ),
+					'title'     => esc_html__( 'Right to Left Watermarking', 'waterwoo-pdf' ),
+					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . esc_html__( 'Check to switch from default left-to-right (LTR) to right-to-left (RTL), for Arabic, Hebrew, etc.', 'waterwoo-pdf' ),
 					'default'   => 'no',
 					'class'     => 'disabled',
 					'row_class' => 'muted',
@@ -187,8 +188,8 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 				[
 					'id'        => 'wwpdf_start_page',
 					'type'      => 'number',
-					'title'     => __( 'Start Page', 'waterwoo-pdf' ),
-					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . __( 'Provide a number to indicate the page you wish watermarking to begin on. Defaults to page 1.', 'waterwoo-pdf' ),
+					'title'     => esc_html__( 'Start Page', 'waterwoo-pdf' ),
+					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . esc_html__( 'Provide a number to indicate the page you wish watermarking to begin on. Defaults to page 1.', 'waterwoo-pdf' ),
 					'default'   => 1,
 					'class'     => 'disabled',
 					'row_class' => 'muted',
@@ -202,8 +203,8 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 				[
 					'id'        => 'wwpdf_end_page',
 					'type'      => 'number',
-					'title'     => __( 'End Page', 'waterwoo-pdf' ),
-					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . __( 'Provide a number to indicate the page you wish watermarking to end on. Type \'last\' to indicate last page. Defaults to last page', 'waterwoo-pdf' ),
+					'title'     => esc_html__( 'End Page', 'waterwoo-pdf' ),
+					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . esc_html__( 'Provide a number to indicate the page you wish watermarking to end on. Type \'last\' to indicate last page. Defaults to last page', 'waterwoo-pdf' ),
 					'class'     => 'disabled',
 					'row_class' => 'muted',
 					'default'   => -1,
@@ -217,8 +218,8 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 				[
 					'id'        => 'wwpdf_watermark_pages',
 					'type'      => 'select',
-					'title'     => __( 'Pages to watermark', 'waterwoo-pdf' ),
-					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . __( 'Watermark every page, the first page only, the last page only, every odd page, every even page, or custom page range. Defaults to `Every page`', 'waterwoo-pdf' ),
+					'title'     => esc_html__( 'Pages to watermark', 'waterwoo-pdf' ),
+					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . esc_html__( 'Watermark every page, the first page only, the last page only, every odd page, every even page, or custom page range. Defaults to `Every page`', 'waterwoo-pdf' ),
 					'class'     => 'disabled',
 					'row_class' => 'muted',
 					'default'   => 'every',
@@ -235,8 +236,8 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 				[
 					'id'        => 'wwpdf_margin_top_bottom',
 					'type'      => 'number',
-					'title'     => __( 'Top/bottom margin', 'waterwoo-pdf' ),
-					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . __( 'In millimeters. Yes, metric! Defaults to 0', 'waterwoo-pdf' ),
+					'title'     => esc_html__( 'Top/bottom margin', 'waterwoo-pdf' ),
+					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . esc_html__( 'In millimeters. Yes, metric! Defaults to 0', 'waterwoo-pdf' ),
 					'default'   => 10,
 					'custom_attributes' => [
 						'min'       => 0,
@@ -250,8 +251,8 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 				[
 					'id'        => 'wwpdf_margin_left_right',
 					'type'      => 'number',
-					'title'     => __( 'Left/right margin', 'waterwoo-pdf' ),
-					'desc'      => __( 'In millimeters. Yes, metric! Defaults to 0', 'waterwoo-pdf' ),
+					'title'     => esc_html__( 'Left/right margin', 'waterwoo-pdf' ),
+					'desc'      => esc_html__( 'In millimeters. Yes, metric! Defaults to 0', 'waterwoo-pdf' ),
 					'default'   => 10,
 					'custom_attributes' => [
 						'min'       => 0,
@@ -271,24 +272,24 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 					'name' => __( 'Page Setup', 'waterwoo-pdf' ),
 				],
 					[
-						'title'   => __( 'Watermark Text', 'waterwoo-pdf' ),
+						'title'   => esc_html__( 'Watermark Text', 'waterwoo-pdf' ),
 						'id'      => 'wwpdf_footer_input_premium',
 						'type'    => 'textarea',
-						'desc'    => __( 'Shortcodes available, all caps, in brackets:', 'waterwoo-pdf' )
+						'desc'    => esc_html__( 'Shortcodes available, all caps, in brackets:', 'waterwoo-pdf' )
 									. ' <code>[FIRSTNAME]</code> <code>[LASTNAME]</code> <code>[EMAIL]</code> <code>[PHONE]</code> <code>[DATE]</code>'
 									. '<br>' .
-									 /* translators: Link to PDF Ink website. */
-									 sprintf( __( '<a href="%s" target="_blank" rel="noopener">Upgrade</a> to use HTML and for more than one watermark placement, anywhere, on any page(s).', 'waterwoo-pdf' ), 'https://pdfink.com/?source=free_plugin&utm_campaign=woo' ),
+							        /* translators: 1: Opening link tag. 2: Closing link tag */
+									 sprintf( esc_html__( '%1$sUpgrade PDF Ink%2$s to use HTML and for more than one watermark placement, anywhere, on any page(s).', 'waterwoo-pdf' ), '<a href="https://pdfink.com/?source=free_plugin&utm_campaign=woo" target="_blank" rel="noopener">', '</a>' ),
 						'desc_at_end'=> true,
-						'default' => __( 'Licensed to [FIRSTNAME] [LASTNAME], [EMAIL]', 'waterwoo-pdf' ),
+						'default' => esc_html__( 'Licensed to [FIRSTNAME] [LASTNAME], [EMAIL]', 'waterwoo-pdf' ),
 						'class'   => 'wide-input',
 						'css'     => 'min-height: 82px;',
 					],
 					[
-						'title'    => __( 'Font Face', 'waterwoo-pdf' ),
+						'title'    => esc_html__( 'Font Face', 'waterwoo-pdf' ),
 						'id'       => 'wwpdf_font_premium',
 						'type'     => 'select',
-						'desc'     => __( 'Select a font for watermarks. M Sung will have limited Chinese characters, and Furat will have limited Arabic characters', 'waterwoo-pdf' ),
+						'desc'     => esc_html__( 'Select a font for watermarks. M Sung will have limited Chinese characters, and Furat will have limited Arabic characters', 'waterwoo-pdf' ),
 						'default'  => 'dejavusans',
 						'class'    => 'chosen_select',
 						'options'  => [
@@ -305,10 +306,10 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 						],
 					],
 					[
-						'title'             => __( 'Font Size', 'waterwoo-pdf' ),
+						'title'             => esc_html__( 'Font Size', 'waterwoo-pdf' ),
 						'id'                => 'wwpdf_footer_size_premium',
 						'type'              => 'number',
-						'desc'              => __( 'Provide a number (suggested 10-40) for the font size', 'waterwoo-pdf' ),
+						'desc'              => esc_html__( 'Provide a number (suggested 10-40) for the font size', 'waterwoo-pdf' ),
 						'default'           => '12',
 						'custom_attributes' => [
 							'min'  => 1,
@@ -317,17 +318,17 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 						],
 					],
 					[
-						'title'    => __( 'Watermark Color', 'waterwoo-pdf' ),
+						'title'    => esc_html__( 'Watermark Color', 'waterwoo-pdf' ),
 						'id'       => 'wwpdf_footer_color_premium',
 						'type'     => 'color',
-						'desc'     => __( 'Color of the watermark, in hex. Defaults to black <code>#000000</code>', 'waterwoo-pdf' ),
+						'desc'     => esc_html__( 'Color of the watermark, in hex. Defaults to black <code>#000000</code>', 'waterwoo-pdf' ),
 						'default'  => '#000000',
 					],
 				[
 					'id'        => 'wwpdf_overlay_rotate',
 					'type'      => 'number',
-					'title'     => __( 'Rotation', 'waterwoo-pdf' ),
-					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . __( 'Rotate the watermark on the page 0-359 degrees. Rotation is counter-clockwise.', 'waterwoo-pdf' ),
+					'title'     => esc_html__( 'Rotation', 'waterwoo-pdf' ),
+					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . esc_html__( 'Rotate the watermark on the page 0-359 degrees. Rotation is counter-clockwise.', 'waterwoo-pdf' ),
 					'default'   =>  0,
 					'custom_attributes' => [
 						'min'       => 0,
@@ -341,8 +342,8 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 				[
 					'id'        => 'wwpdf_overlay_finetune_X',
 					'type'      => 'number',
-					'title'     => __( 'X Fine Tuning', 'waterwoo-pdf' ),
-					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . __( 'Move the watermark left and right by adjusting this number. In millimeters. Default 0', 'waterwoo-pdf' ),
+					'title'     => esc_html__( 'X Fine Tuning', 'waterwoo-pdf' ),
+					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . esc_html__( 'Move the watermark left and right by adjusting this number. In millimeters. Default 0', 'waterwoo-pdf' ),
 					'default'   => 15,
 					'custom_attributes' => [
 						'min'       => 0,
@@ -354,10 +355,10 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 					'autoload'  => false,
 				],
 					[
-						'title'             => __( 'Y Fine Tuning', 'waterwoo-pdf' ),
+						'title'             => esc_html__( 'Y Fine Tuning', 'waterwoo-pdf' ),
 						'id'                => 'wwpdf_footer_finetune_Y_premium',
 						'type'              => 'number',
-						'desc'              => __( 'Move the content up and down on the page by adjusting this number. In millimeters. Account for the height of your font/text!', 'waterwoo-pdf' ),
+						'desc'              => esc_html__( 'Move the content up and down on the page by adjusting this number. In millimeters. Account for the height of your font/text!', 'waterwoo-pdf' ),
 						'default'           => -10,
 						'custom_attributes' => [
 							'max'  => 2000,
@@ -373,13 +374,13 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 				[
 					'type' => 'title',
 					'id'    => 'security_settings',
-					'name' => __( 'Security Settings', 'waterwoo-pdf' ),
+					'name' => esc_html__( 'Security Settings', 'waterwoo-pdf' ),
 				],
 					[
 						'id'        => 'wwpdf_failure',
 						'type'      => 'select',
-						'title'     => __( 'Serve PDF if not watermarked?', 'waterwoo-pdf' ),
-						'desc'      =>'<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' .  __( 'Should the un-watermarked PDF still be served if watermarking or encryption fails? Default no.', 'waterwoo-pdf' ),
+						'title'     => esc_html__( 'Serve PDF if not watermarked?', 'waterwoo-pdf' ),
+						'desc'      =>'<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' .  esc_html__( 'Should the un-watermarked PDF still be served if watermarking or encryption fails? Default no.', 'waterwoo-pdf' ),
 						'default'   => 'no',
 						'options'   => [
 							'no'        => 'No',
@@ -392,8 +393,8 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 					[
 						'id'        => 'wwpdf_encrypt',
 						'type'      => 'select',
-						'title'     => __( 'Encryption Level', 'waterwoo-pdf' ),
-						'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . __( 'RC4 encryption is automatically set because it is required for protections & passwording.', 'waterwoo-pdf' ) . __( 'If your server doesn’t support RC4 encryption, watermarking will fail.', 'waterwoo-pdf' ) . ' ' . __( 'Encryption can slow down and possibly stall your downloads, especially if you are watermarking files with images or embedded fonts.', 'waterwoo-pdf' ),
+						'title'     => esc_html__( 'Encryption Level', 'waterwoo-pdf' ),
+						'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . esc_html__( 'RC4 encryption is automatically set because it is required for protections & passwording.', 'waterwoo-pdf' ) . __( 'If your server doesn’t support RC4 encryption, watermarking will fail.', 'waterwoo-pdf' ) . ' ' . __( 'Encryption can slow down and possibly stall your downloads, especially if you are watermarking files with images or embedded fonts.', 'waterwoo-pdf' ),
 						'options'   => [
 							'0'     => 'RC4 40 bit',
 							'4'     => 'None',
@@ -409,32 +410,32 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 					[
 						'id'       => 'wwpdf_disable_printing',
 						'type'     => 'checkbox',
-						'title'    => __( 'Disable Printing', 'waterwoo-pdf' ),
-						'desc'     => __( 'Check this box to make it more difficult for your PDF to be printed by the end consumer.', 'waterwoo-pdf' ),
+						'title'    => esc_html__( 'Disable Printing', 'waterwoo-pdf' ),
+						'desc'     => esc_html__( 'Check this box to make it more difficult for your PDF to be printed by the end consumer.', 'waterwoo-pdf' ),
 						'default'  => 'no',
 						'autoload' => false,
 					],
 					[
 						'id'       => 'wwpdf_disable_copy',
 						'type'     => 'checkbox',
-						'title'    => __( 'Disable Copying', 'waterwoo-pdf' ),
-						'desc'     => __( 'Check this box to prevent your end consumer from copying and pasting content from your PDF.', 'waterwoo-pdf' ),
+						'title'    => esc_html__( 'Disable Copying', 'waterwoo-pdf' ),
+						'desc'     => esc_html__( 'Check this box to prevent your end consumer from copying and pasting content from your PDF.', 'waterwoo-pdf' ),
 						'default'  => 'no',
 						'autoload' => false,
 					],
 					[
 						'id'       => 'wwpdf_disable_mods',
 						'type'     => 'checkbox',
-						'title'    => __( 'Disable Editing', 'waterwoo-pdf' ),
-						'desc'     => __( 'Check this box to prevent editing/modification of your PDF by the end consumer in Acrobat.', 'waterwoo-pdf' ),
+						'title'    => esc_html__( 'Disable Editing', 'waterwoo-pdf' ),
+						'desc'     => esc_html__( 'Check this box to prevent editing/modification of your PDF by the end consumer in Acrobat.', 'waterwoo-pdf' ),
 						'default'  => 'no',
 						'autoload' => false,
 					],
 					[
 						'id'       => 'wwpdf_disable_annot',
 						'type'     => 'checkbox',
-						'title'    => __( 'Disable Annotations', 'waterwoo-pdf' ),
-						'desc'     => __( 'Check this box to prevent the addition or modification of text annotations/comments, and filling of interactive form fields. If "editing and annotation" are both allowed, customers can create or modify interactive form fields (including signature fields).', 'waterwoo-pdf' ),
+						'title'    => esc_html__( 'Disable Annotations', 'waterwoo-pdf' ),
+						'desc'     => esc_html__( 'Check this box to prevent the addition or modification of text annotations/comments, and filling of interactive form fields. If "editing and annotation" are both allowed, customers can create or modify interactive form fields (including signature fields).', 'waterwoo-pdf' ),
 						'default'  => 'no',
 						'autoload' => false,
 					],
@@ -442,8 +443,8 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 				[
 					'id'        => 'wwpdf_disable_ass',
 					'type'      => 'checkbox',
-					'title'     => __( 'Disable Assembly', 'waterwoo-pdf' ),
-					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . __( 'Check this box to prevent insertion, rotation, or deletion of pages and creation of bookmarks or thumbnail images.', 'waterwoo-pdf' ),
+					'title'     => esc_html__( 'Disable Assembly', 'waterwoo-pdf' ),
+					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . esc_html__( 'Check this box to prevent insertion, rotation, or deletion of pages and creation of bookmarks or thumbnail images.', 'waterwoo-pdf' ),
 					'default'   => 'no',
 					'class'     => 'onetwoeightbit disabled',
 					'row_class' => 'muted',
@@ -452,8 +453,8 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 				[
 					'id'        => 'wwpdf_disable_printing_high',
 					'type'      => 'checkbox',
-					'title'     => __( 'Disable High Res Printing', 'waterwoo-pdf' ),
-					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . __( 'Check this box to make it more difficult for your PDF to be printed beautifully by the end consumer.', 'waterwoo-pdf' ),
+					'title'     => esc_html__( 'Disable High Res Printing', 'waterwoo-pdf' ),
+					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . esc_html__( 'Check this box to make it more difficult for your PDF to be printed beautifully by the end consumer.', 'waterwoo-pdf' ),
 					'default'   => 'no',
 					'class'     => 'onetwoeightbit disabled',
 					'row_class' => 'muted',
@@ -462,8 +463,8 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 				[
 					'id'        => 'wwpdf_disable_fill_forms',
 					'type'      => 'checkbox',
-					'title'     => __( 'Disable Form Filling', 'waterwoo-pdf' ),
-					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . __( 'Check this box to prevent filling in existing interactive form fields (including signature fields).', 'waterwoo-pdf' ),
+					'title'     => esc_html__( 'Disable Form Filling', 'waterwoo-pdf' ),
+					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . esc_html__( 'Check this box to prevent filling in existing interactive form fields (including signature fields).', 'waterwoo-pdf' ),
 					'default'   => 'no',
 					'class'     => 'onetwoeightbit disabled',
 					'row_class' => 'muted',
@@ -472,8 +473,8 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 				[
 					'id'        => 'wwpdf_disable_extract',
 					'type'      => 'checkbox',
-					'title'     => __( 'Disable Accessibility', 'waterwoo-pdf' ),
-					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . __( 'Check this box to prevent extraction of text and graphics (in support of accessibility to users with disabilities or for other purposes). Some PDF readers already disable this.', 'waterwoo-pdf' ),
+					'title'     => esc_html__( 'Disable Accessibility', 'waterwoo-pdf' ),
+					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . esc_html__( 'Check this box to prevent extraction of text and graphics (in support of accessibility to users with disabilities or for other purposes). Some PDF readers already disable this.', 'waterwoo-pdf' ),
 					'default'   => 'no',
 					'class'     => 'onetwoeightbit disabled',
 					'row_class' => 'muted',
@@ -482,15 +483,15 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 					[
 						'id'       => 'wwpdf_password',
 						'type'     => 'text',
-						'title'    => __( 'User Password (optional)', 'waterwoo-pdf' ),
-						'desc'     => __( 'This is a password your end user will need to enter before viewing the PDF file.', 'waterwoo-pdf' ),
+						'title'    => esc_html__( 'User Password (optional)', 'waterwoo-pdf' ),
+						'desc'     => esc_html__( 'This is a password your end user will need to enter before viewing the PDF file.', 'waterwoo-pdf' ),
 						'autoload' => false,
 					],
 				[
 					'id'        => 'wwpdf_password_owner',
 					'type'      => 'text',
-					'title'     => __( 'Owner Password (optional)', 'waterwoo-pdf' ),
-					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . __( 'An owner password allows the end user to take control of a PDF. Leave blank and it will be set by MD5 hash automatically (it will be different for every download, and you will not know it).', 'waterwoo-pdf' ),
+					'title'     => esc_html__( 'Owner Password (optional)', 'waterwoo-pdf' ),
+					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . esc_html__( 'An owner password allows the end user to take control of a PDF. Leave blank and it will be set by MD5 hash automatically (it will be different for every download, and you will not know it).', 'waterwoo-pdf' ),
 					'default'   => NULL,
 					'desc_tip'  => true,
 					'class'     => 'fortybit disabled',
@@ -500,8 +501,8 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 				[
 					'id'        => 'wwpdf_protect_unlock',
 					'type'      => 'checkbox',
-					'title'     => __( 'Unlock with User Password?', 'waterwoo-pdf' ),
-					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . __( 'By default PDF protections can only be removed with an owner password. Check to allow removal with a user password. USE WITH CAUTION.', 'waterwoo-pdf' ),
+					'title'     => esc_html__( 'Unlock with User Password?', 'waterwoo-pdf' ),
+					'desc'      => '<a href="#TB_inline?&width=640&height=280&inlineId=pdfink-upgrade-tb" class="thickbox" style="text-decoration:none;"><span class="dashicons dashicons-admin-network pdfink-upgrade"></span></a> ' . esc_html__( 'By default PDF protections can only be removed with an owner password. Check to allow removal with a user password. USE WITH CAUTION.', 'waterwoo-pdf' ),
 					'default'   => 'no',
 					'class'     => 'fortybit disabled',
 					'row_class' => 'muted',
@@ -625,8 +626,8 @@ class WWPDF_Settings_Woo extends WC_Settings_Page {
 				</p>
 				<p style="font-size:1.4em">
 					<?php echo sprintf(
-					/* translators: 1: Link to PDF Ink website, 2: Link to site describing SetaPDF-Stamper as PDF Ink add-on, 3: Link to demo site. 4: WP admin link listing more PDF Ink features */
-                    __( 'Need guaranteed watermarking for complex PDFs in WooCommerce? That requires the <a href="%s" target="_blank" rel="noopener">PDF Ink upgrade</a> plus the <a href="%s" target="_blank" rel="noopener">SetaPDF-Stamper add-on</a>. You can <a href="%s" target="_blank" rel="noopener">demo it for free</a>. The greyed-out options below are <a href="%s">premium features</a> waiting in the paid version!', 'waterwoo-pdf' ), 'https://pdfink.com/?source=free_plugin&utm_campaign=woo', 'https://pdfink.com/documentation/libraries/#recommendation?source=free_plugin&utm_campaign=woo', 'https://pdfink.com/demo/?source=free_plugin&utm_campaign=woo', admin_url( 'admin.php?page=wc-settings&tab=pdf-ink-lite&section=more_info' ) ); ?>
+					/* translators: 1: Opening link tag. 2: Closing link tag. 3: Opening link tag. 4: Opening link tag. 5: Opening link tag */
+                    esc_html__( 'Need guaranteed watermarking for complex PDFs in WooCommerce? Upgrade to %1$sPDF Ink Pro%2$s plus the %3$sSetaPDF-Stamper add-on%2$s. You can %4$sdemo it for free%2$s. The greyed-out options below are %5$spremium features%2$s waiting in the paid version!', 'waterwoo-pdf' ),  '<a href="https://pdfink.com/?source=free_plugin&utm_campaign=woo" target="_blank" rel="noopener">', '</a>', '<a href="https://pdfink.com/documentation/libraries/#recommendation?source=free_plugin&utm_campaign=woo" target="_blank" rel="noopener">', '<a href="https://pdfink.com/demo/?source=free_plugin&utm_campaign=woo" target="_blank" rel="noopener">', '<a href="'. admin_url( 'admin.php?page=wc-settings&tab=pdf-ink-lite&section=more_info' ) . '">' ); ?>
 				</p>
 			</div>
 		</div>

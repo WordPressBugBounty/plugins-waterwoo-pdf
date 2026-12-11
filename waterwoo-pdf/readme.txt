@@ -1,15 +1,15 @@
-=== PDF Ink Lite - Free PDF Watermark & Password Protection ===
+=== PDF Ink Lite ===
 Contributors: canyonwebworks, littlepackage
 Donate link: https://paypal.me/canyonwebworks
 Tags: pdf watermark, woocommerce pdf, pdf password, document protection, digital downloads
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.1.7
+Stable tag: 4.1.8
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Watermark and password protect PDFs with WooCommerce, Easy Digital Downloads, and Download Monitor Shop. No Ghostscript required, PHP 8+ compatible. Since 2014 (FKA WaterWoo)
+Custom watermark and password protect your PDF files with WooCommerce, Easy Digital Downloads, and Download Monitor Shop. Since 2014 (fka "WaterWoo")
 
 == Description ==
 
@@ -181,6 +181,9 @@ Add the code to your child theme’s functions.php file. If you’re not comfort
 * If you have overwritten parts of this plugin or are using filter hooks, this could be a breaking update. In that case we recommend you take backups and work on a non-production server to navigate your upgrade
 
 == Changelog ==
+
+= 4.1.8 - 10 December 2026 =
+* Tested to WP 7.2 - Happy Winter, y'all!
 
 = 4.1.7 - 10 November 2026 =
 * Fix - PDF Ink settings fields went missing in DLM >= 5.3.0

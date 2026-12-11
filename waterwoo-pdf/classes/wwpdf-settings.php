@@ -162,9 +162,9 @@ class WWPDF_Settings {
 			return $links;
 		}
 		if ( 'waterwoo-pdf/waterwoo-pdf.php' === $file ) {
-			$links[] = '<a href="https://wordpress.org/extend/plugins/waterwoo-pdf/faq/" target="_blank" title="' . __( 'FAQ', 'waterwoo-pdf' ) . '" rel="noopener">' . __( 'FAQ', 'waterwoo-pdf' ) . '</a>';
-			$links[] = '<a href="https://wordpress.org/support/plugin/waterwoo-pdf" target="_blank" title="' . __( 'Support', 'waterwoo-pdf' ) . '" rel="noopener">' . __( 'Support', 'waterwoo-pdf' ) . '</a>';
-			$links[] = '<a href="https://pdfink.com/" target="_blank" title="' . __( 'Upgrade your plugin', 'waterwoo-pdf' ) . '" rel="noopener">' . __( 'Upgrade this plugin', 'waterwoo-pdf' ) . '</a>';
+			$links[] = '<a href="https://wordpress.org/extend/plugins/waterwoo-pdf/faq/" target="_blank" title="' . esc_html__( 'FAQ', 'waterwoo-pdf' ) . '" rel="noopener">' . esc_html__( 'FAQ', 'waterwoo-pdf' ) . '</a>';
+			$links[] = '<a href="https://wordpress.org/support/plugin/waterwoo-pdf" target="_blank" title="' . esc_html__( 'Support', 'waterwoo-pdf' ) . '" rel="noopener">' . esc_html__( 'Support', 'waterwoo-pdf' ) . '</a>';
+			$links[] = '<a href="https://pdfink.com/" target="_blank" title="' . esc_html__( 'Upgrade your plugin', 'waterwoo-pdf' ) . '" rel="noopener">' . esc_html__( 'Upgrade this plugin', 'waterwoo-pdf' ) . '</a>';
 		}
 
 		return $links;
@@ -181,13 +181,13 @@ class WWPDF_Settings {
 	public function plugin_action_links( array $links ): array {
 
 		if ( is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
-			$links[] = sprintf( '<a href="%s" title="%s">%s</a>', admin_url( 'admin.php?page=wc-settings&tab=pdf-ink-lite' ), __( 'Go to the settings page', 'waterwoo-pdf' ), __( 'Settings for Woo', 'waterwoo-pdf' ) );
+			$links[] = sprintf( '<a href="%s" title="%s">%s</a>', admin_url( 'admin.php?page=wc-settings&tab=pdf-ink-lite' ), esc_html__( 'Go to the settings page', 'waterwoo-pdf' ), esc_html__( 'Settings - Woo', 'waterwoo-pdf' ) );
 		}
 		if ( is_plugin_active( 'easy-digital-downloads/easy-digital-downloads.php' ) ) {
-			$links[] = sprintf( '<a href="%s" title="%s">%s</a>', admin_url( 'edit.php?post_type=download&page=edd-settings&tab=extensions&section=pdf_ink_lite' ), __( 'Go to the settings page', 'waterwoo-pdf' ), __( 'Settings for EDD', 'waterwoo-pdf' ) );
+			$links[] = sprintf( '<a href="%s" title="%s">%s</a>', admin_url( 'edit.php?post_type=download&page=edd-settings&tab=extensions&section=pdf_ink_lite' ), esc_html__( 'Go to the settings page', 'waterwoo-pdf' ), esc_html__( 'Settings - EDD', 'waterwoo-pdf' ) );
 		}
 		if ( is_plugin_active( 'download-monitor/download-monitor.php' ) ) {
-			$links[] = sprintf( '<a href="%s" title="%s">%s</a>', admin_url( 'edit.php?post_type=dlm_download&page=download-monitor-settings&tab=pdf_ink_lite' ), __( 'Go to the settings page', 'waterwoo-pdf' ), __( 'Settings for DLM', 'waterwoo-pdf' ) );
+			$links[] = sprintf( '<a href="%s" title="%s">%s</a>', admin_url( 'edit.php?post_type=dlm_download&page=download-monitor-settings&tab=pdf_ink_lite' ), esc_html__( 'Go to the settings page', 'waterwoo-pdf' ), esc_html__( 'Settings - DLM', 'waterwoo-pdf' ) );
 		}
 
 		return $links;
